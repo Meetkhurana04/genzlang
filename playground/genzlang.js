@@ -103,74 +103,59 @@ var BuiltinFunction = class {
     return this.impl(ctx, args, line);
   }
 };
-function expectString(value, fn, pos) {
-  if (typeof value !== "string") {
-    throw new BuiltinError(
-      `'${fn}' wanted a string ${pos}, but got a ${typeName(value)}`
-    );
-  }
-  return value;
-}
-function expectArray(value, fn, pos) {
-  if (!Array.isArray(value)) {
-    throw new BuiltinError(
-      `'${fn}' wanted an array ${pos}, but got a ${typeName(value)}`
-    );
-  }
-  return value;
-}
 function createBuiltins() {
   const builtins = [
     // yap(...args) -> dead. Prints args joined by spaces.
+    // TEMPORARY: only "yap" is enabled right now. Uncomment others to re-enable.
     new BuiltinFunction("yap", "variadic", (ctx, args) => {
       ctx.output(args.map((a) => stringify(a, true)).join(" "));
       return null;
-    }),
-    // vibecheck(x) -> the type name as a string.
-    new BuiltinFunction("vibecheck", 1, (_ctx, args) => {
-      return typeName(args[0]);
-    }),
-    // howmany(x) -> length of a string or array.
-    new BuiltinFunction("howmany", 1, (_ctx, args) => {
-      const x = args[0];
-      if (typeof x === "string") return x.length;
-      if (Array.isArray(x)) return x.length;
-      throw new BuiltinError(
-        `'howmany' only counts strings or arrays, not a ${typeName(x)}`
-      );
-    }),
-    // glowup(s) -> uppercase.
-    new BuiltinFunction("glowup", 1, (_ctx, args) => {
-      return expectString(args[0], "glowup", "to shout").toUpperCase();
-    }),
-    // chill(s) -> lowercase.
-    new BuiltinFunction("chill", 1, (_ctx, args) => {
-      return expectString(args[0], "chill", "to relax").toLowerCase();
-    }),
-    // slide(arr, x) -> push x, return new length.
-    new BuiltinFunction("slide", 2, (_ctx, args) => {
-      const arr = expectArray(args[0], "slide", "as its first arg");
-      arr.push(args[1]);
-      return arr.length;
-    }),
-    // yoink(arr) -> pop and return the last element (dead if empty).
-    new BuiltinFunction("yoink", 1, (_ctx, args) => {
-      const arr = expectArray(args[0], "yoink", "");
-      if (arr.length === 0) return null;
-      return arr.pop();
-    }),
-    // numify(s) -> parse a string into a number.
-    new BuiltinFunction("numify", 1, (_ctx, args) => {
-      const s = expectString(args[0], "numify", "to parse").trim();
-      if (s === "") {
-        throw new BuiltinError(`'numify' can't read an empty string as a number`);
-      }
-      const n = Number(s);
-      if (Number.isNaN(n)) {
-        throw new BuiltinError(`'numify' flopped: "${s}" is not a number`);
-      }
-      return n;
     })
+    // vibecheck(x) -> the type name as a string.
+    // new BuiltinFunction("vibecheck", 1, (_ctx, args) => {
+    //   return typeName(args[0] as YapValue);
+    // }),
+    // howmany(x) -> length of a string or array.
+    // new BuiltinFunction("howmany", 1, (_ctx, args) => {
+    //   const x = args[0] as YapValue;
+    //   if (typeof x === "string") return x.length;
+    //   if (Array.isArray(x)) return x.length;
+    //   throw new BuiltinError(
+    //     `'howmany' only counts strings or arrays, not a ${typeName(x)}`,
+    //   );
+    // }),
+    // glowup(s) -> uppercase.
+    // new BuiltinFunction("glowup", 1, (_ctx, args) => {
+    //   return expectString(args[0] as YapValue, "glowup", "to shout").toUpperCase();
+    // }),
+    // chill(s) -> lowercase.
+    // new BuiltinFunction("chill", 1, (_ctx, args) => {
+    //   return expectString(args[0] as YapValue, "chill", "to relax").toLowerCase();
+    // }),
+    // slide(arr, x) -> push x, return new length.
+    // new BuiltinFunction("slide", 2, (_ctx, args) => {
+    //   const arr = expectArray(args[0] as YapValue, "slide", "as its first arg");
+    //   arr.push(args[1] as YapValue);
+    //   return arr.length;
+    // }),
+    // yoink(arr) -> pop and return the last element (dead if empty).
+    // new BuiltinFunction("yoink", 1, (_ctx, args) => {
+    //   const arr = expectArray(args[0] as YapValue, "yoink", "");
+    //   if (arr.length === 0) return null;
+    //   return arr.pop() as YapValue;
+    // }),
+    // numify(s) -> parse a string into a number.
+    // new BuiltinFunction("numify", 1, (_ctx, args) => {
+    //   const s = expectString(args[0] as YapValue, "numify", "to parse").trim();
+    //   if (s === "") {
+    //     throw new BuiltinError(`'numify' can't read an empty string as a number`);
+    //   }
+    //   const n = Number(s);
+    //   if (Number.isNaN(n)) {
+    //     throw new BuiltinError(`'numify' flopped: "${s}" is not a number`);
+    //   }
+    //   return n;
+    // }),
   ];
   const table = {};
   for (const fn of builtins) table[fn.name] = fn;
@@ -609,22 +594,22 @@ function makeToken(type, lexeme, line, column, literal = void 0) {
 var LANGUAGE_NAME = "GenzLang";
 var FILE_EXTENSION = ".yap";
 var KEYWORDS = {
-  manifest: "VAR" /* VAR */,
-  nocap: "TRUE" /* TRUE */,
-  cap: "FALSE" /* FALSE */,
-  dead: "NULL" /* NULL */,
-  when: "IF" /* IF */,
-  orwhen: "ELIF" /* ELIF */,
-  nvm: "ELSE" /* ELSE */,
-  lockin: "WHILE" /* WHILE */,
-  run: "FOR" /* FOR */,
-  fun: "FUNCTION" /* FUNCTION */,
-  give: "RETURN" /* RETURN */,
-  plus: "AND" /* AND */,
-  alt: "OR" /* OR */,
-  nah: "NOT" /* NOT */,
-  drop: "BREAK" /* BREAK */,
-  move: "CONTINUE" /* CONTINUE */
+  manifest: "VAR" /* VAR */
+  // nocap: TokenType.TRUE,
+  // cap: TokenType.FALSE,
+  // dead: TokenType.NULL,
+  // when: TokenType.IF,
+  // orwhen: TokenType.ELIF,
+  // nvm: TokenType.ELSE,
+  // lockin: TokenType.WHILE,
+  // run: TokenType.FOR,
+  // fun: TokenType.FUNCTION,
+  // give: TokenType.RETURN,
+  // plus: TokenType.AND,
+  // alt: TokenType.OR,
+  // nah: TokenType.NOT,
+  // drop: TokenType.BREAK,
+  // move: TokenType.CONTINUE,
 };
 var KEYWORD_SPELLINGS = Object.fromEntries(
   Object.entries(KEYWORDS).map(([word, type]) => [type, word])

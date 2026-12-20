@@ -74,62 +74,63 @@ function expectArray(value: YapValue, fn: string, pos: string): YapValue[] {
 export function createBuiltins(): Record<string, YapCallable> {
   const builtins: BuiltinFunction[] = [
     // yap(...args) -> dead. Prints args joined by spaces.
+    // TEMPORARY: only "yap" is enabled right now. Uncomment others to re-enable.
     new BuiltinFunction("yap", "variadic", (ctx, args) => {
       ctx.output(args.map((a) => stringify(a, true)).join(" "));
       return null;
     }),
 
     // vibecheck(x) -> the type name as a string.
-    new BuiltinFunction("vibecheck", 1, (_ctx, args) => {
-      return typeName(args[0] as YapValue);
-    }),
+    // new BuiltinFunction("vibecheck", 1, (_ctx, args) => {
+    //   return typeName(args[0] as YapValue);
+    // }),
 
     // howmany(x) -> length of a string or array.
-    new BuiltinFunction("howmany", 1, (_ctx, args) => {
-      const x = args[0] as YapValue;
-      if (typeof x === "string") return x.length;
-      if (Array.isArray(x)) return x.length;
-      throw new BuiltinError(
-        `'howmany' only counts strings or arrays, not a ${typeName(x)}`,
-      );
-    }),
+    // new BuiltinFunction("howmany", 1, (_ctx, args) => {
+    //   const x = args[0] as YapValue;
+    //   if (typeof x === "string") return x.length;
+    //   if (Array.isArray(x)) return x.length;
+    //   throw new BuiltinError(
+    //     `'howmany' only counts strings or arrays, not a ${typeName(x)}`,
+    //   );
+    // }),
 
     // glowup(s) -> uppercase.
-    new BuiltinFunction("glowup", 1, (_ctx, args) => {
-      return expectString(args[0] as YapValue, "glowup", "to shout").toUpperCase();
-    }),
+    // new BuiltinFunction("glowup", 1, (_ctx, args) => {
+    //   return expectString(args[0] as YapValue, "glowup", "to shout").toUpperCase();
+    // }),
 
     // chill(s) -> lowercase.
-    new BuiltinFunction("chill", 1, (_ctx, args) => {
-      return expectString(args[0] as YapValue, "chill", "to relax").toLowerCase();
-    }),
+    // new BuiltinFunction("chill", 1, (_ctx, args) => {
+    //   return expectString(args[0] as YapValue, "chill", "to relax").toLowerCase();
+    // }),
 
     // slide(arr, x) -> push x, return new length.
-    new BuiltinFunction("slide", 2, (_ctx, args) => {
-      const arr = expectArray(args[0] as YapValue, "slide", "as its first arg");
-      arr.push(args[1] as YapValue);
-      return arr.length;
-    }),
+    // new BuiltinFunction("slide", 2, (_ctx, args) => {
+    //   const arr = expectArray(args[0] as YapValue, "slide", "as its first arg");
+    //   arr.push(args[1] as YapValue);
+    //   return arr.length;
+    // }),
 
     // yoink(arr) -> pop and return the last element (dead if empty).
-    new BuiltinFunction("yoink", 1, (_ctx, args) => {
-      const arr = expectArray(args[0] as YapValue, "yoink", "");
-      if (arr.length === 0) return null;
-      return arr.pop() as YapValue;
-    }),
+    // new BuiltinFunction("yoink", 1, (_ctx, args) => {
+    //   const arr = expectArray(args[0] as YapValue, "yoink", "");
+    //   if (arr.length === 0) return null;
+    //   return arr.pop() as YapValue;
+    // }),
 
     // numify(s) -> parse a string into a number.
-    new BuiltinFunction("numify", 1, (_ctx, args) => {
-      const s = expectString(args[0] as YapValue, "numify", "to parse").trim();
-      if (s === "") {
-        throw new BuiltinError(`'numify' can't read an empty string as a number`);
-      }
-      const n = Number(s);
-      if (Number.isNaN(n)) {
-        throw new BuiltinError(`'numify' flopped: "${s}" is not a number`);
-      }
-      return n;
-    }),
+    // new BuiltinFunction("numify", 1, (_ctx, args) => {
+    //   const s = expectString(args[0] as YapValue, "numify", "to parse").trim();
+    //   if (s === "") {
+    //     throw new BuiltinError(`'numify' can't read an empty string as a number`);
+    //   }
+    //   const n = Number(s);
+    //   if (Number.isNaN(n)) {
+    //     throw new BuiltinError(`'numify' flopped: "${s}" is not a number`);
+    //   }
+    //   return n;
+    // }),
   ];
 
   const table: Record<string, YapCallable> = {};
