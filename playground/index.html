@@ -4,20 +4,37 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>GenzLang Playground 🔥</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --bg: #0d1117;
-        --panel: #161b22;
-        --panel-2: #11161d;
-        --border: #2a313c;
-        --text: #e6edf3;
-        --muted: #8b949e;
-        --accent: #ff7ac6;
-        --accent-2: #7ee787;
-        --error: #ff7b72;
-        --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-          "Liberation Mono", monospace;
+        /* --- design tokens --- */
+        --paper: #f5f1ff;
+        --paper-2: #ece4ff;
+        --paper-3: #ddcdff;
+        --white: #fffdfa;
+        --ink: #15121f;
+        --ink-soft: #5b527a;
+        --pink: #ff3ea5;
+        --lime: #b6ff3b;
+        --cyan: #33e1e8;
+        --red: #ff4757;
+        --red-bg: #ffe3e7;
+        --red-ink: #7a0f1f;
+        --yellow: #ffd84d;
+
+        --border-w: 2.5px;
+        --radius: 16px;
+        --radius-sm: 11px;
+
+        --font-display: "Fredoka", sans-serif;
+        --font-body: "Space Grotesk", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
       }
       * {
         box-sizing: border-box;
@@ -28,150 +45,269 @@
         margin: 0;
       }
       body {
-        background: radial-gradient(
-            1200px 600px at 80% -10%,
-            rgba(255, 122, 198, 0.12),
-            transparent 60%
-          ),
-          var(--bg);
-        color: var(--text);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--paper);
+        background-image: radial-gradient(var(--paper-3) 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+        color: var(--ink);
+        font-family: var(--font-body);
         display: flex;
         flex-direction: column;
         min-height: 100vh;
       }
+
+      /* --- shared button / select chrome (comic press style) --- */
+      select,
+      button {
+        font: inherit;
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 13.5px;
+        border-radius: var(--radius-sm);
+        border: var(--border-w) solid var(--ink);
+        background: var(--white);
+        color: var(--ink);
+        padding: 9px 15px;
+        cursor: pointer;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      }
+      select:hover,
+      button:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+      select:active,
+      button:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--ink);
+      }
+      button.run {
+        background: var(--pink);
+      }
+      select {
+        padding-right: 12px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 2px;
+      }
+
+      /* --- header --- */
       header {
-        padding: 18px 24px;
-        border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
         gap: 16px;
         flex-wrap: wrap;
+        padding: 16px 26px;
+        background: var(--paper);
+        border-bottom: var(--border-w) solid var(--ink);
+        position: relative;
+        z-index: 5;
       }
-      header h1 {
-        font-size: 20px;
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .logo-badge {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--pink);
+        border: var(--border-w) solid var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        box-shadow: 3px 3px 0 var(--ink);
+        animation: bounce-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+      }
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .brand-text h1 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 25px;
         margin: 0;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.2px;
+        line-height: 1;
       }
-      header h1 .fire {
-        font-weight: 400;
+      .brand-text h1 .dot {
+        color: var(--pink);
       }
-      header .tag {
-        color: var(--muted);
-        font-size: 13px;
+      .tag {
+        color: var(--ink-soft);
+        font-size: 12.5px;
+        font-weight: 500;
       }
       .spacer {
         flex: 1;
       }
-      select,
-      button {
-        font: inherit;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: var(--panel);
-        color: var(--text);
-        padding: 9px 14px;
-        cursor: pointer;
-        transition: transform 0.05s ease, border-color 0.15s ease,
-          background 0.15s ease;
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
       }
-      select:hover,
-      button:hover {
-        border-color: var(--accent);
-      }
-      button:active {
-        transform: translateY(1px);
-      }
-      button.run {
-        background: linear-gradient(135deg, var(--accent), #ff5fb5);
-        border: none;
-        color: #1a0a14;
+      .field label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
         font-weight: 700;
+        color: var(--ink-soft);
+        padding-left: 2px;
       }
-      button.run:hover {
-        filter: brightness(1.05);
-      }
+
+      /* --- main split --- */
       main {
         flex: 1;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 1px;
-        background: var(--border);
+        gap: 20px;
+        padding: 20px 26px 26px;
         min-height: 0;
       }
       .pane {
-        background: var(--panel-2);
+        background: var(--white);
+        border: var(--border-w) solid var(--ink);
+        border-radius: var(--radius);
+        box-shadow: 6px 6px 0 var(--ink);
         display: flex;
         flex-direction: column;
         min-height: 0;
+        overflow: hidden;
       }
       .pane-head {
-        padding: 10px 16px;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--muted);
-        border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
         gap: 10px;
+        padding: 11px 16px;
+        background: var(--paper-2);
+        border-bottom: var(--border-w) solid var(--ink);
+        flex-shrink: 0;
       }
-      .dot {
-        width: 9px;
-        height: 9px;
+      .avatar {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
         border-radius: 50%;
-        background: var(--accent-2);
-        box-shadow: 0 0 10px var(--accent-2);
+        border: 2px solid var(--ink);
+        background: var(--cyan);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
       }
+      .avatar.bot {
+        background: var(--lime);
+      }
+      .pane-head-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+        min-width: 0;
+      }
+      .pane-head-text strong {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .pane-sub {
+        font-size: 11px;
+        color: var(--ink-soft);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--lime);
+        border: 1px solid var(--ink);
+        box-shadow: 0 0 0 3px rgba(182, 255, 59, 0.35);
+        animation: pulse 1.8s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+
       textarea {
         flex: 1;
         resize: none;
         border: none;
         outline: none;
-        background: transparent;
-        color: var(--text);
-        font-family: var(--mono);
+        background: var(--white);
+        color: var(--ink);
+        font-family: var(--font-mono);
         font-size: 14px;
-        line-height: 1.55;
-        padding: 16px;
+        line-height: 1.6;
+        padding: 18px;
         tab-size: 2;
+        caret-color: var(--pink);
       }
+      textarea::placeholder {
+        color: var(--ink-soft);
+      }
+
       #console {
         flex: 1;
         margin: 0;
         padding: 16px;
         overflow: auto;
-        font-family: var(--mono);
-        font-size: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--white);
+      }
+      .bubble {
+        align-self: flex-start;
+        max-width: 94%;
+        background: var(--paper-2);
+        border: 2px solid var(--ink);
+        border-radius: 13px 13px 13px 3px;
+        padding: 9px 13px;
+        font-family: var(--font-mono);
+        font-size: 13.5px;
         line-height: 1.55;
         white-space: pre-wrap;
         word-break: break-word;
+        box-shadow: 3px 3px 0 rgba(21, 18, 31, 0.16);
+        animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
       }
-      .line-error {
-        color: var(--error);
+      .bubble-error {
+        background: var(--red-bg);
+        border-color: var(--red);
+        color: var(--red-ink);
       }
-      .line-meta {
-        color: var(--muted);
-      }
-      .empty {
-        color: var(--muted);
-        font-style: italic;
-      }
-      footer {
-        padding: 10px 24px;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 12px;
-      }
-      footer code {
-        color: var(--accent-2);
+      .seen {
+        align-self: flex-end;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        padding: 2px 8px;
       }
 
-      /* --- Docs drawer --- */
+      footer {
+        padding: 11px 26px;
+        border-top: var(--border-w) solid var(--ink);
+        color: var(--ink-soft);
+        font-size: 12px;
+        background: var(--paper);
+      }
+      footer code {
+        font-family: var(--font-mono);
+        background: var(--paper-3);
+        color: var(--ink);
+        padding: 1px 7px;
+        border-radius: 6px;
+      }
+
+      /* --- docs drawer --- */
       .docs-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.55);
+        background: rgba(21, 18, 31, 0.45);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.2s ease;
@@ -186,13 +322,13 @@
         top: 0;
         right: 0;
         height: 100%;
-        width: 580px;
+        width: 600px;
         max-width: 94vw;
-        background: var(--panel);
-        border-left: 1px solid var(--border);
-        box-shadow: var(--shadow);
+        background: var(--paper);
+        border-left: var(--border-w) solid var(--ink);
+        box-shadow: -10px 0 0 rgba(21, 18, 31, 0.06);
         transform: translateX(102%);
-        transition: transform 0.25s ease;
+        transition: transform 0.28s cubic-bezier(0.34, 1.05, 0.64, 1);
         z-index: 41;
         display: flex;
         flex-direction: column;
@@ -204,29 +340,42 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--border);
+        padding: 17px 22px;
+        background: var(--paper-2);
+        border-bottom: var(--border-w) solid var(--ink);
         flex-shrink: 0;
       }
       .docs-head h2 {
         margin: 0;
-        font-size: 17px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 19px;
       }
       .docs-body {
         overflow: auto;
-        padding: 4px 20px 48px;
+        padding: 6px 22px 60px;
         font-size: 14px;
-        line-height: 1.6;
+        line-height: 1.65;
       }
       .docs-body > p:first-child {
-        margin-top: 14px;
+        margin-top: 16px;
       }
       .docs-body h3 {
-        margin: 28px 0 8px;
-        font-size: 15px;
-        color: var(--accent);
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 6px;
+        margin: 30px 0 10px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 16.5px;
+        border-bottom: 2px dashed var(--paper-3);
+        padding-bottom: 8px;
+      }
+      .docs-body h3:nth-of-type(3n + 1) {
+        color: var(--pink);
+      }
+      .docs-body h3:nth-of-type(3n + 2) {
+        color: #00a7ad;
+      }
+      .docs-body h3:nth-of-type(3n) {
+        color: #7a3fd6;
       }
       .docs-body p {
         margin: 8px 0;
@@ -236,15 +385,15 @@
         padding-left: 20px;
       }
       .docs-body li {
-        margin: 4px 0;
+        margin: 5px 0;
       }
       .docs-body code {
-        font-family: var(--mono);
-        font-size: 0.88em;
-        background: rgba(126, 231, 135, 0.08);
-        color: var(--accent-2);
-        padding: 1px 5px;
-        border-radius: 5px;
+        font-family: var(--font-mono);
+        font-size: 0.87em;
+        background: var(--paper-3);
+        color: #4a2f8f;
+        padding: 1px 6px;
+        border-radius: 6px;
       }
       .docs-body table {
         width: 100%;
@@ -256,14 +405,14 @@
       .docs-body td {
         text-align: left;
         padding: 7px 10px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 2px solid var(--paper-3);
         vertical-align: top;
       }
       .docs-body th {
-        color: var(--muted);
-        font-weight: 600;
+        color: var(--ink-soft);
+        font-weight: 700;
         text-transform: uppercase;
-        font-size: 11px;
+        font-size: 10.5px;
         letter-spacing: 0.08em;
       }
       .docs-body td code {
@@ -272,22 +421,24 @@
       }
       .snippet {
         margin: 10px 0 16px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
+        border: 2px solid var(--ink);
+        border-radius: 12px;
         overflow: hidden;
-        background: var(--panel-2);
+        background: var(--white);
+        box-shadow: 4px 4px 0 rgba(21, 18, 31, 0.14);
       }
       .snippet-bar {
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 6px 10px;
-        border-bottom: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.02);
+        padding: 7px 11px;
+        border-bottom: 2px solid var(--ink);
+        background: var(--paper-2);
       }
       .snippet-cap {
-        font-size: 11px;
-        color: var(--muted);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--ink-soft);
         text-transform: uppercase;
         letter-spacing: 0.08em;
       }
@@ -297,9 +448,18 @@
         gap: 6px;
       }
       .snippet-actions button {
-        padding: 3px 9px;
-        font-size: 12px;
+        padding: 3px 10px;
+        font-size: 11.5px;
         border-radius: 7px;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+      .snippet-actions button:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      .snippet-actions button:active {
+        transform: translate(1px, 1px);
+        box-shadow: 0 0 0 var(--ink);
       }
       .snippet pre {
         margin: 0;
@@ -307,14 +467,58 @@
         overflow: auto;
       }
       .snippet code {
-        font-family: var(--mono);
+        font-family: var(--font-mono);
         font-size: 13px;
         line-height: 1.5;
         background: none;
-        color: var(--text);
+        color: var(--ink);
         padding: 0;
         white-space: pre;
       }
+
+      /* --- motion --- */
+      @keyframes pop-in {
+        from {
+          opacity: 0;
+          transform: translateY(6px) scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes bounce-in {
+        0% {
+          opacity: 0;
+          transform: scale(0.4) rotate(-8deg);
+        }
+        65% {
+          opacity: 1;
+          transform: scale(1.08) rotate(3deg);
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+
       @media (max-width: 760px) {
         main {
           grid-template-columns: 1fr;
@@ -323,45 +527,66 @@
           width: 100%;
           max-width: 100%;
         }
+        .bubble {
+          max-width: 100%;
+        }
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>GenzLang <span class="fire">🔥</span></h1>
-      <span class="tag">a Gen-Z toy language — runs entirely in your browser</span>
+      <div class="brand">
+        <span class="logo-badge">🔥</span>
+        <div class="brand-text">
+          <h1>GenzLang<span class="dot">.</span></h1>
+          <span class="tag">no cap, it's a real language · runs 100% in ur browser</span>
+        </div>
+      </div>
       <span class="spacer"></span>
-      <label class="tag" for="examples">load example:</label>
-      <select id="examples" aria-label="Load an example"></select>
-      <button id="docs-btn" title="Open the language docs">Docs 📖</button>
-      <button id="clear" title="Clear the editor">Clear</button>
-      <button id="run" class="run" title="Run (Ctrl/Cmd + Enter)">
-        Run it 🔥
-      </button>
+      <div class="field">
+        <label for="examples">starter pack</label>
+        <select id="examples" aria-label="Load an example"></select>
+      </div>
+      <button id="docs-btn" title="Open the language docs">📖 docs</button>
+      <button id="clear" title="Clear the editor">🧹 clear</button>
+      <button id="run" class="run" title="Run (Ctrl/Cmd + Enter)">send it 🚀</button>
     </header>
 
     <main>
       <section class="pane">
-        <div class="pane-head"><span class="dot"></span> code.yap</div>
+        <div class="pane-head">
+          <span class="avatar">🧑‍💻</span>
+          <div class="pane-head-text">
+            <strong>you</strong>
+            <span class="pane-sub">code.yap</span>
+          </div>
+        </div>
         <textarea
           id="editor"
           spellcheck="false"
           autocomplete="off"
           autocapitalize="off"
+          placeholder="start yapping..."
         ></textarea>
       </section>
 
       <section class="pane">
-        <div class="pane-head"><span class="dot"></span> output</div>
-        <pre id="console"></pre>
+        <div class="pane-head">
+          <span class="avatar bot">🤖</span>
+          <div class="pane-head-text">
+            <strong>GenzLang</strong>
+            <span class="pane-sub"><span class="status-dot"></span> online, ready to yap</span>
+          </div>
+        </div>
+        <div id="console"></div>
       </section>
     </main>
 
     <footer>
-      Tip: press <code>Ctrl/Cmd + Enter</code> to run. Variables use
+      Tip: press <code>Ctrl/Cmd + Enter</code> to send it. Variables use
       <code>manifest</code>, print with <code>yap(...)</code>, loop with
       <code>run</code> / <code>lockin</code>, define functions with
-      <code>fun</code>. New here? Hit <code>Docs 📖</code>.
+      <code>fun</code>. New here? Hit <code>📖 docs</code>.
     </footer>
 
     <div class="docs-backdrop" id="docs-backdrop"></div>
@@ -377,7 +602,7 @@
         <h2>📖 GenzLang docs</h2>
         <span class="spacer"></span>
         <button class="docs-close" id="docs-close" title="Close (Esc)">
-          ✕ Close
+          ✕ close
         </button>
       </div>
       <div class="docs-body" id="docs-body"></div>
@@ -456,14 +681,14 @@ yap("size: " + howmany(squad))`,
         loadExample(e.target.value),
       );
 
-      function appendLine(text) {
-        const div = document.createElement("div");
-        if (text.startsWith("💀") || text.startsWith("⚠️")) {
-          div.className = "line-error";
-        }
+      function appendLine(text, index) {
+        const isError = text.startsWith("💀") || text.startsWith("⚠️");
+        const bubble = document.createElement("div");
+        bubble.className = "bubble" + (isError ? " bubble-error" : "");
+        bubble.style.animationDelay = Math.min(index * 35, 350) + "ms";
         // Render empty spills as a blank line, not a collapsed element.
-        div.textContent = text === "" ? "​" : text;
-        out.appendChild(div);
+        bubble.textContent = text === "" ? "​" : text;
+        out.appendChild(bubble);
       }
 
       function runCode() {
@@ -471,19 +696,19 @@ yap("size: " + howmany(squad))`,
         const started = performance.now();
         let printed = 0;
         const result = run(editor.value, (text) => {
-          appendLine(text);
+          appendLine(text, printed);
           printed++;
         });
         const ms = (performance.now() - started).toFixed(1);
 
         const meta = document.createElement("div");
-        meta.className = "line-meta";
+        meta.className = "seen";
         if (printed === 0 && result.ok) {
-          meta.textContent = `— ran clean in ${ms}ms (nothing spilled) —`;
+          meta.textContent = `😶 ran clean, nothing spilled · ${ms}ms`;
         } else {
           meta.textContent = result.ok
-            ? `— done in ${ms}ms —`
-            : `— stopped on an error in ${ms}ms —`;
+            ? `✅ done · ${ms}ms`
+            : `💥 stopped on an error · ${ms}ms`;
         }
         out.appendChild(meta);
         out.scrollTop = out.scrollHeight;
@@ -713,7 +938,7 @@ yap(yoink(squad))     // framer (pop)`,
           h: "Errors",
           blocks: [
             {
-              p: `Errors never crash the page — they're line-numbered and written in GenzLang's own dialect, and show up red in the output:`,
+              p: `Errors never crash the page — they're line-numbered and written in GenzLang's own dialect, and show up as red bubbles in the output:`,
             },
             {
               ul: [
