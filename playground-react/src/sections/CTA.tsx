@@ -49,7 +49,7 @@ export default function CTA() {
         </Reveal>
         <Reveal delay={0.3}>
           <a
-            href="https://github.com/xOAviOx/yap-lang"
+            href="https://github.com/Meetkhurana04/genzlang"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-text-hint hover:text-text-secondary transition-colors text-xs font-mono"

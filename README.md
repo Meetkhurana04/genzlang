@@ -18,6 +18,8 @@ GenzLang (`.yap`) is dynamically typed and interpreted. It's small enough to rea
 in an afternoon, so it's a nice way to *see* how a language actually works under
 the hood.
 
+Built by **Meet Khurana** and **Sahaj Mishra**.
+
 ---
 
 ## Why this exists
@@ -54,11 +56,11 @@ Don't have npm publish access / want the latest from git? Install straight from
 the repo, or from a local clone:
 
 ```bash
-npm i -g github:xOAviOx/yap-lang   # from GitHub
+npm i -g github:Meetkhurana04/genzlang   # from GitHub
 
 # …or from a clone (also the dev setup)
-git clone https://github.com/xOAviOx/yap-lang.git
-cd yap-lang
+git clone https://github.com/Meetkhurana04/genzlang.git
+cd genzlang
 npm install
 npm run build
 npm install -g .                   # symlinks `genzlang`; after edits just re-run `npm run build`
@@ -103,7 +105,7 @@ npm run dev -- examples/hello.yap   # run without building (via tsx)
 
 ### The playground (zero install, runs in your browser)
 
-**▶ Try it live: https://xoaviox.github.io/yap-lang/** — no install, runs entirely
+**▶ Try it live: https://genz-lang.vercel.app/** — no install, runs entirely
 in your browser.
 
 Or serve it locally:
@@ -353,4 +355,4 @@ case — in that order. Run `npm test` and add a case to the relevant suite.
 
 ## License
 
-MIT
+MIT © 2026 Meet Khurana and Sahaj Mishra

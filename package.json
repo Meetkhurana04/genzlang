@@ -2,6 +2,7 @@
   "name": "genzlang",
   "version": "0.1.0",
   "description": "GenzLang — a beginner-friendly toy programming language whose keywords are Gen-Z slang. Real lexer → parser → tree-walking interpreter.",
+  "author": "Meet Khurana and Sahaj Mishra",
   "type": "module",
   "bin": {
     "genzlang": "dist/cli.js"
@@ -41,11 +42,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xOAviOx/yap-lang.git"
+    "url": "git+https://github.com/Meetkhurana04/genzlang.git"
   },
-  "homepage": "https://xoaviox.github.io/yap-lang/",
+  "homepage": "https://genz-lang.vercel.app",
   "bugs": {
-    "url": "https://github.com/xOAviOx/yap-lang/issues"
+    "url": "https://github.com/Meetkhurana04/genzlang/issues"
   },
   "publishConfig": {
     "access": "public"
